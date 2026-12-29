@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Support YAML configuration files with `.yaml`, `.yml` or `--parser yaml` ([#1](https://github.com/studiometa/cli-test-redirection/issues/1))
+
 ## v0.7.5 (2024-06-27)
 
 ### Changed

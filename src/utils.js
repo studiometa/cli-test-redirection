@@ -1,5 +1,6 @@
 import chalk from 'chalk';
 import { readFileSync } from 'fs';
+import { parse as parseYaml } from 'yaml';
 
 /**
  * Import a file.
@@ -20,6 +21,20 @@ export function importFile(path) {
  */
 export function importJson(path) {
   return JSON.parse(importFile(path));
+}
+
+/**
+ * Import a YAML file.
+ *
+ * @param {string} path The path to the YAML file.
+ * @returns {Array<{ from: string, to: string }>}
+ */
+export function importYaml(path) {
+  const config = parseYaml(importFile(path));
+  if (!Array.isArray(config)) {
+    throw new TypeError('Expected a YAML list of redirections.');
+  }
+  return config;
 }
 
 /**

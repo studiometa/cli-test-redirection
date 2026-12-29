@@ -77,12 +77,23 @@ Ignore query parameters when comparing the final URL with the target URL defined
 test-redirection --ignore-query-parameters path/to/config.json
 ```
 
-### `--parser [json|csv]`
+### `--parser [json|csv|yaml]`
 
-Define how the input file should be parsed. The parser is inferred by the given file extension.
+The CLI reads `.csv` files as CSV, `.yaml` and `.yml` files as YAML, and other files as JSON. Use `--parser` to override the file extension.
 
 ```bash
 test-redirection path/to/file.csv --parser csv
+test-redirection redirects.yaml
+test-redirection redirects.txt --parser yaml
+```
+
+In YAML, list each redirection with its original URL in `from` and its target URL in `to`.
+
+```yaml
+- from: https://example.com/old
+  to: https://example.com/new
+- from: https://example.com/archive
+  to: https://example.com/blog
 ```
 
 ### `--replace-host`
