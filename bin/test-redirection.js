@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 import chalk from 'chalk';
 import { cac } from 'cac';
 import run from '../src/index.js';
-import { importJson, importCsv } from '../src/utils.js';
+import { importJson, importCsv, importYaml } from '../src/utils.js';
 
 const require = createRequire(import.meta.url);
 const pkg = require('../package.json', import.meta.url);
@@ -26,7 +26,7 @@ cli
 		default: 100,
 	})
 	.option('--ignore-query-parameters', 'Ignore query parameters in the final URL.')
-	.option('-p, --parser [parser]', 'Define which parser should be used: json or csv.', { default: null })
+	.option('-p, --parser [parser]', 'Choose the input format (json, csv or yaml).', { default: null })
 	.option('--csv-delimiter [delimiter]', 'Define the delimiter of the input CSV file, can be a string or a RegExp.', { default: ',' })
 	.option('--replace-host <host>', 'Replace host for both the `from` and `to` parameters.')
 	.option('--replace-from-host <host>', 'Replace host for the `from` parameter.')
@@ -44,12 +44,15 @@ cli
 			process.exit(1);
 		}
 
+		const parser = options.parser ?? resolvedConfigPath.split('.').pop();
 		let config;
 
-		if (options.parser === 'csv' || options.parser === null && resolvedConfigPath.endsWith('.csv')) {
+		if (parser === 'csv') {
 			config = importCsv(resolvedConfigPath, {
 				delimiter: new RegExp(options.csvDelimiter)
 			});
+		} else if (parser === 'yaml' || parser === 'yml') {
+			config = importYaml(resolvedConfigPath);
 		} else {
 			config = importJson(resolvedConfigPath);
 		}
